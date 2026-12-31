@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Chart Group – Urban Vatika (DEMO)
+   Design System Tokens: Dark Forest Green, White, Cream & Champagne Gold
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-forest-950: #071913;
+  --color-forest-900: #0d2b22;
+  --color-forest-800: #143d30;
+  --color-forest-700: #1d5140;
+  --color-forest-600: #2a6a55;
+  --color-forest-100: #e7f0ec;
+
+  --color-gold-700: #8c6a2b;
+  --color-gold-600: #a8843e;
+  --color-gold-500: #c6a15b;
+  --color-gold-400: #d8b774;
+  --color-gold-300: #e7d19e;
+  --color-gold-100: #f7f0df;
+
+  --color-cream-50: #fbf9f4;
+  --color-cream-100: #f7f3ea;
+  --color-cream-200: #efe8d8;
+  --color-cream-300: #e1d6be;
+
+  --color-white: #ffffff;
+  --color-ink-900: #141c18;
+  --color-ink-700: #334039;
+  --color-ink-500: #5a6860;
+  --color-ink-400: #7c8982;
+
+  /* Semantic Status */
+  --color-success: #1b6b46;
+  --color-success-bg: #e9f6ef;
+  --color-error: #a62c2b;
+  --color-error-bg: #fceeed;
+  --color-warning: #8c6218;
+  --color-warning-bg: #fdf5e4;
+
+  /* WhatsApp Brand Accent */
+  --color-whatsapp: #1fa855;
+  --color-whatsapp-hover: #178a44;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-4xl: clamp(2.2rem, 4vw, 3.35rem);
+  --text-hero: clamp(2.35rem, 4.6vw, 4.1rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 1260px;
+  --container-pad: clamp(1rem, 4vw, 2.25rem);
+  --header-height: 76px;
+  --demo-bar-height: 32px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(7, 25, 19, 0.05);
+  --shadow-sm: 0 6px 18px rgba(7, 25, 19, 0.07);
+  --shadow-md: 0 14px 36px rgba(7, 25, 19, 0.11);
+  --shadow-lg: 0 24px 60px rgba(7, 25, 19, 0.18);
+  --shadow-gold: 0 10px 28px rgba(198, 161, 91, 0.28);
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-base: 300ms var(--ease-luxury);
+  --transition-slow: 520ms var(--ease-luxury);
+
+  /* Z-Index Layers */
+  --z-header: 90;
+  --z-floating: 95;
+  --z-mobile-bar: 98;
+  --z-drawer: 120;
+  --z-modal: 150;
+  --z-lightbox: 170;
+}
