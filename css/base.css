@@ -1,0 +1,353 @@
+/* ==========================================================================
+   Base Styles, Typography, Buttons, Utility Classes & Reveal Motion
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--demo-bar-height) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-ink-700);
+  background-color: var(--color-cream-50);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4, p, figure, blockquote {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-forest-900);
+  letter-spacing: -0.01em;
+}
+
+/* Focus accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-forest-900);
+  color: var(--color-white);
+  border: 2px solid var(--color-gold-500);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.section {
+  padding-block: clamp(3.75rem, 7vw, 6.25rem);
+  position: relative;
+}
+
+.section--cream {
+  background-color: var(--color-cream-100);
+}
+
+.section--white {
+  background-color: var(--color-white);
+}
+
+.section--forest {
+  background-color: var(--color-forest-900);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.section--forest h2,
+.section--forest h3,
+.section--forest h4 {
+  color: var(--color-white);
+}
+
+/* Section Heading Block */
+.section-head {
+  max-width: 720px;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-700);
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-gold-500);
+}
+
+.section-head--center .eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-gold-500);
+}
+
+.section--forest .eyebrow {
+  color: var(--color-gold-400);
+}
+
+.section-title {
+  font-size: var(--text-3xl);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-size: clamp(0.975rem, 1.3vw, 1.075rem);
+  color: var(--color-ink-500);
+  line-height: 1.7;
+}
+
+.section--forest .section-subtitle {
+  color: rgba(247, 243, 234, 0.78);
+}
+
+/* Demo Notice Badge */
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--color-gold-100);
+  color: var(--color-gold-700);
+  border: 1px solid rgba(168, 132, 62, 0.35);
+  vertical-align: middle;
+}
+
+.demo-pill--dark {
+  background: rgba(198, 161, 91, 0.14);
+  color: var(--color-gold-300);
+  border-color: rgba(216, 183, 116, 0.4);
+}
+
+.demo-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--gold {
+  background: linear-gradient(135deg, var(--color-gold-500) 0%, var(--color-gold-400) 100%);
+  color: var(--color-forest-950);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn--gold:hover {
+  background: linear-gradient(135deg, var(--color-gold-400) 0%, var(--color-gold-300) 100%);
+  transform: translateY(-2px);
+}
+
+.btn--forest {
+  background-color: var(--color-forest-900);
+  color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--forest:hover {
+  background-color: var(--color-forest-800);
+  transform: translateY(-2px);
+}
+
+.btn--outline-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.btn--outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: var(--color-gold-300);
+  color: var(--color-gold-300);
+  transform: translateY(-2px);
+}
+
+.btn--outline-forest {
+  background-color: transparent;
+  color: var(--color-forest-900);
+  border-color: var(--color-forest-800);
+}
+
+.btn--outline-forest:hover {
+  background-color: var(--color-forest-900);
+  color: var(--color-white);
+}
+
+.btn--sm {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.85rem;
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn[disabled] {
+  opacity: 0.68;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+}
+
+/* Ornamental Gold Divider */
+.gold-rule {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-gold-500), var(--color-gold-300));
+  margin-block: 1rem;
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 650ms var(--ease-luxury), transform 650ms var(--ease-luxury);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
